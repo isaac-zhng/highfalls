@@ -1,0 +1,1445 @@
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/playfair-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/poppins-300.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/poppins-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/poppins-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/poppins-600.woff2') format('woff2');
+}
+
+:root {
+  --cream: #f2f0e6;
+  --cream-card: #f7f4e9;
+  --green: #1e4b39;
+  --green-frame: #2b664b;
+  --green-check: #4e8a68;
+  --accent: #6fdd9b;
+  --pale: #e6eee1;
+  --line: #cfc9b6;
+  --line-soft: #e2ddca;
+  --ink: #101a15;
+  --muted: #5f6b60;
+  --blue: #4fa9e8;
+  --serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0c1712;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+svg {
+  display: block;
+}
+
+/* --------------------------------------------------------- kiosk 1920x1080 */
+
+.screen {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--fit, 1));
+  transform-origin: center center;
+  background: var(--cream);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  border: 14px solid var(--green-frame);
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.kiosk-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header height, rule and text follow the design pages. */
+.top {
+  position: relative;
+  flex: none;
+  height: 140px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  background: var(--cream);
+}
+
+/* The design draws a thin line under the header, inset from the frame. */
+.top::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 1px;
+  background: #b8c9bc;
+}
+
+.back {
+  position: absolute;
+  left: 78px;
+  top: 56.5px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #07543d;
+}
+
+/* The arrow sits on the text baseline, as on the design. */
+.back .ic-back {
+  margin-top: 7px;
+}
+
+.back::after {
+  content: '';
+  position: absolute;
+  inset: -14px -12px;
+  border-radius: 16px;
+}
+
+.back:hover {
+  opacity: 0.65;
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  transform: translateX(-50%);
+  text-align: center;
+  line-height: 1;
+}
+
+/* Sizes and spacing follow the logo on the design pages. */
+.logo-name {
+  display: block;
+  font-family: var(--serif);
+  font-size: 28px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #07543d;
+}
+
+.logo-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.108em;
+  text-transform: uppercase;
+  color: #07543d;
+}
+
+.logo-light .logo-name,
+.logo-light .logo-sub {
+  color: var(--cream);
+}
+
+/* ----------------------------------------------------------------- welcome */
+
+.welcome-page {
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.trees {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 1920px;
+  height: 1080px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  margin-top: 109px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-title {
+  position: relative;
+  left: -10px;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 180px;
+  line-height: 180px;
+  letter-spacing: 0;
+  color: #0d1511;
+}
+
+.welcome-title span {
+  display: block;
+  line-height: 180px;
+}
+
+.welcome-title .line2 {
+  margin-top: 60px;
+  font-size: 119px;
+  line-height: 119px;
+}
+
+.welcome-title .line3 {
+  margin-top: 62px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--accent);
+  color: #0e1a13;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.pill:hover {
+  filter: brightness(1.04);
+}
+
+.pill:active {
+  transform: scale(0.995);
+}
+
+.get-started {
+  position: relative;
+  z-index: 2;
+  margin-top: 78px;
+  padding-bottom: 12px;
+  width: 601px;
+  height: 161px;
+  font-size: 67px;
+  gap: 32px;
+  /* Bright green button from the design, with black text. */
+  background: #00d88d;
+  color: #000;
+}
+
+/* --------------------------------------------------------------- interests */
+
+.interests {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 476px;
+  gap: 62px;
+  padding: 52px 118px 46px 115px;
+}
+
+.interests-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-title {
+  margin: 0 0 32px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 76px;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  color: #0d1511;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 344px 340px;
+  gap: 20px 24px;
+}
+
+.interest {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 38px 26px 24px;
+  text-align: left;
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.interest:hover {
+  background: #faf7ee;
+  border-color: #b9b3a0;
+}
+
+.interest[aria-pressed='true'] {
+  background: var(--pale);
+  border: 1.5px solid var(--green-frame);
+}
+
+.interest-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.interest-icon {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid #bfb9a6;
+  display: grid;
+  place-items: center;
+  color: #1b2a22;
+}
+
+.interest[aria-pressed='true'] .interest-icon {
+  border-color: #7d9a86;
+}
+
+.interest-title {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  color: #0f1a14;
+}
+
+.interest-desc {
+  margin: 10px 0 0 78px;
+  max-width: 388px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.interest-mark {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #2b664b;
+  display: grid;
+  place-items: center;
+  color: #2b664b;
+}
+
+.interest[aria-pressed='true'] .interest-mark {
+  background: var(--green-check);
+  border-color: var(--green-check);
+  color: #fff;
+}
+
+.summary {
+  flex: none;
+  height: 820px;
+  background: var(--green);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 26px 40px -26px rgba(20, 40, 30, 0.5);
+}
+
+.summary-photo {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  display: block;
+}
+
+.summary-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 34px 0;
+  color: var(--cream);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-num {
+  font-family: var(--serif);
+  font-size: 74px;
+  line-height: 0.9;
+  color: var(--cream);
+}
+
+.stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e3ebdf;
+}
+
+.stat-rule {
+  width: 1px;
+  height: 66px;
+  background: rgba(244, 241, 228, 0.28);
+}
+
+.build {
+  margin: auto 40px 45px;
+  height: 65px;
+  font-size: 20px;
+}
+
+/* ------------------------------------------------------------------- route */
+
+.route-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1326px) 405px;
+  gap: 34px;
+  padding: 42px 61px 0 62px;
+}
+
+.route-card {
+  height: 700px;
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.route-title {
+  margin: 0;
+  padding: 26px 34px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 40px;
+  letter-spacing: -0.005em;
+  border-bottom: 2px solid #cfd2c5;
+}
+
+.route-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 840px minmax(0, 1fr);
+}
+
+.route-map {
+  position: relative;
+  overflow: hidden;
+  background: var(--pale);
+  /* Divider between the map and the stop list. */
+  border-right: 2px solid #cfd2c5;
+}
+
+.route-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.route-map-canvas.map-off {
+  background: var(--pale);
+}
+
+/* The numbered stops on the map. */
+.stop-pin {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cream-card);
+  border: 2px solid var(--green-frame);
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: 0 6px 14px -6px rgba(25, 45, 35, 0.6);
+  cursor: pointer;
+}
+
+.stop-pin.is-here {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream-card);
+}
+
+.map-pop {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--green);
+  padding: 4px 10px;
+}
+
+.map-popup .maplibregl-popup-content {
+  padding: 0;
+  border-radius: 3px;
+  background: var(--cream-card);
+  box-shadow: 0 8px 18px -10px rgba(25, 45, 35, 0.7);
+}
+
+.map-popup .maplibregl-popup-tip {
+  border-top-color: var(--cream-card);
+}
+
+.route-map .maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+
+.route-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 34px 8px 42px;
+  display: flex;
+  flex-direction: column;
+}
+
+.route-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-bottom: 2px solid #cfd2c5;
+  font-family: var(--serif);
+  font-size: 26px;
+  color: #14231a;
+}
+
+.route-row:last-child {
+  border-bottom: 0;
+}
+
+/* Numbers use the same serif and colour as the numbers on the phone pages. */
+.route-num {
+  width: 34px;
+  flex: none;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: #1e2c24;
+}
+
+.qr-card {
+  height: 700px;
+  background: var(--green);
+  color: var(--cream);
+  padding: 46px 0 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 26px 40px -26px rgba(20, 40, 30, 0.5);
+}
+
+.qr-title {
+  margin: 0 0 46px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 38px;
+  letter-spacing: -0.005em;
+  color: var(--cream);
+}
+
+.qr-box {
+  position: relative;
+  display: block;
+  width: 200px;
+  height: 200px;
+  padding: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-box.is-scanning::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 10px;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 18px 4px rgba(111, 221, 155, 0.55);
+  animation: scanLine 0.72s ease-in-out forwards;
+}
+
+@keyframes scanLine {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(178px);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ phone stage */
+
+.stage-page {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(72% 72% at 50% 44%, #fbf9f0 0%, var(--cream) 72%);
+}
+
+.device-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.device {
+  position: relative;
+  width: 430px;
+  height: 902px;
+  padding: 14px;
+  border-radius: 62px;
+  background: linear-gradient(
+    158deg,
+    #6b7570 0%,
+    #29312d 14%,
+    #101713 40%,
+    #39423d 66%,
+    #1b221e 84%,
+    #4a5550 100%
+  );
+  box-shadow: 0 40px 70px -34px rgba(20, 40, 30, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+}
+
+.device-screen {
+  position: relative;
+  width: 402px;
+  height: 874px;
+  border-radius: 48px;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.island {
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 116px;
+  height: 31px;
+  border-radius: 18px;
+  background: #060b09;
+  z-index: 40;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+/* --------------------------------------------------------------- phone app */
+
+.phone-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  overflow: hidden;
+  /* The page fades in place. Nothing slides, so the phone never shifts. */
+  animation: phoneIn 0.24s ease-out both;
+}
+
+@keyframes phoneIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ph-header {
+  position: relative;
+  flex: none;
+  height: 113px;
+  background: #f2f0e6;
+  border-bottom: 1px solid #c3d0c4;
+}
+
+.ph-back {
+  position: absolute;
+  left: -6.4px;
+  top: 52.3px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #07543d;
+  z-index: 2;
+}
+
+.ph-logo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68px;
+  text-align: center;
+  line-height: 1;
+  color: #07543d;
+  pointer-events: none;
+}
+
+.ph-logo b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.ph-logo span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+}
+
+.ph-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--pale);
+}
+
+/* The map fills the top part of the phone screen, under the round buttons. */
+.ph-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ph-map .stop-pin {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  box-shadow: 0 4px 10px -5px rgba(25, 45, 35, 0.6);
+}
+
+.ph-map .maplibregl-ctrl-attrib {
+  font-size: 9px;
+}
+
+.fab {
+  position: absolute;
+  right: 18px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #f8f5ea;
+  color: #1b2a22;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 18px -6px rgba(25, 45, 35, 0.35);
+  z-index: 5;
+  transition: transform 0.18s ease;
+}
+
+.fab:hover {
+  transform: translateY(-1px);
+}
+
+.fab:active {
+  transform: scale(0.96);
+}
+
+.fab-camera {
+  top: 85px;
+}
+
+.fab-book {
+  top: 7px;
+}
+
+.ph-sheet {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 6px 22px 16px;
+  background: var(--cream-card);
+  border-top: 1px solid #cfd1c4;
+  box-shadow: 0 -14px 26px -26px rgba(25, 45, 35, 0.7);
+  transition: height 0.34s cubic-bezier(0.3, 0.82, 0.3, 1);
+}
+
+.phone-page[data-stop='0'] .ph-sheet {
+  height: 150px;
+  padding: 8px 22px 16px;
+}
+
+.phone-page[data-stop='0'][data-started='true'] .ph-sheet {
+  height: 232px;
+}
+
+.phone-page[data-stop='1'][data-expanded='false'] .ph-sheet,
+.phone-page[data-stop='2'][data-expanded='false'] .ph-sheet {
+  height: 232px;
+}
+
+.phone-page[data-stop='1'][data-expanded='true'] .ph-sheet,
+.phone-page[data-stop='2'][data-expanded='true'] .ph-sheet {
+  height: 434px;
+}
+
+.phone-page[data-stop='0'][data-expanded='true'] .ph-sheet {
+  height: 434px;
+}
+
+.route-handle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 22px;
+  margin: 0 0 4px;
+}
+
+.handle-bar {
+  display: block;
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d8d3bf;
+}
+
+.eyebrow {
+  flex: none;
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #2b4a3a;
+}
+
+.stop-head {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-right: 34px;
+}
+
+.stop-num {
+  font-family: var(--serif);
+  font-size: 21px;
+  color: #1e2c24;
+}
+
+.stop-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  color: #14231a;
+}
+
+.chev {
+  position: absolute;
+  right: -6px;
+  top: 4px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #1e2c24;
+  transition: transform 0.3s ease;
+}
+
+.chev::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+
+.phone-page[data-expanded='true'] .chev {
+  transform: rotate(180deg);
+}
+
+.desc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.3, 0.82, 0.3, 1);
+}
+
+.desc-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.desc p {
+  /* Dividers above and below the description, as on the design pages. */
+  margin: 18px 0 0;
+  padding: 14px 0;
+  border-top: 1px solid #d8dbd1;
+  border-bottom: 1px solid #d8dbd1;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: #4e5b51;
+}
+
+.phone-page[data-expanded='true'] .desc {
+  grid-template-rows: 1fr;
+}
+
+.sheet-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+}
+
+.phone-page[data-stop='0'] .sheet-foot {
+  padding-top: 0;
+}
+
+.rule {
+  height: 1px;
+  margin: 0 0 10px;
+  background: #d8dbd1;
+}
+
+.foot-label {
+  margin: 0 0 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4a5a4e;
+}
+
+.foot-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+  color: #17261d;
+}
+
+.foot-note {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.25;
+  color: #17261d;
+}
+
+.cta {
+  margin-top: 10px;
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  background: var(--accent);
+  color: #0e1a13;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: filter 0.2s ease, transform 0.12s ease;
+}
+
+.cta:hover {
+  filter: brightness(1.05);
+}
+
+.cta:active {
+  transform: scale(0.99);
+}
+
+.cta svg {
+  flex: none;
+}
+
+.cta-blue {
+  background: var(--blue);
+  color: #0c1820;
+}
+
+/* ------------------------------------------------------------------ camera */
+
+.camera-page {
+  background: #07543d;
+}
+
+.cam {
+  position: absolute;
+  inset: 0;
+  background: #07543d;
+  color: var(--cream);
+}
+
+/* The Brown's Race photo fills the screen and is panned by script. */
+.cam-pan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #07543d;
+}
+
+.cam-pan-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  will-change: transform;
+}
+
+/* The filmed view fills the camera screen. */
+.cam-video,
+.cam-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cam-back {
+  position: absolute;
+  left: 20px;
+  top: 36px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #05402f;
+  border: 1px solid #2a5c4d;
+  color: var(--cream);
+}
+
+.cam-back::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+
+/* The chip camera screen uses the same chevron at its design size. */
+.cam-back .ic-chevron {
+  width: 10.3px;
+  height: 18px;
+}
+
+.cam-logo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 55px;
+  text-align: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.cam-logo b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.cam-logo span {
+  display: block;
+  margin-top: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+}
+
+.br {
+  position: absolute;
+  width: 72px;
+  height: 62px;
+  border: 3px solid var(--cream);
+}
+
+.br-tl {
+  left: 32px;
+  top: 113px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.br-tr {
+  right: 32px;
+  top: 113px;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.br-bl {
+  left: 32px;
+  bottom: 64px;
+  border-right: 0;
+  border-top: 0;
+}
+
+.br-br {
+  right: 32px;
+  bottom: 64px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.shutter {
+  position: absolute;
+  left: 50%;
+  bottom: 74px;
+  transform: translateX(-50%);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 0 3px #24503e, 0 0 0 6px var(--cream);
+}
+
+.shutter:active {
+  filter: brightness(0.92);
+}
+
+/* ------------------------------------------------------------------- modal */
+
+.modal {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 342px;
+  height: 205px;
+  padding: 24px;
+  background: var(--cream);
+  color: var(--green);
+  display: flex;
+  flex-direction: column;
+  animation: modalIn 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.modal h2 {
+  margin: 2px 0 20px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--green);
+}
+
+.modal-primary {
+  height: 44px;
+  background: var(--green);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.modal-link {
+  margin-top: 13px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.modal-link:hover {
+  opacity: 0.65;
+}
+
+/* --------------------------------------------------------------- scrapbook */
+
+.scrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 20px 24px;
+}
+
+.scrap-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  color: var(--green);
+}
+
+.polaroid {
+  position: absolute;
+  margin: 0;
+  padding: 8px;
+  background: #fffdf6;
+  box-shadow: 0 12px 22px -12px rgba(30, 50, 40, 0.45);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pol-1 {
+  left: 24px;
+  top: 92px;
+  width: 162px;
+  height: 182px;
+  transform: rotate(-7deg);
+  z-index: 1;
+}
+
+.pol-2 {
+  left: 150px;
+  top: 240px;
+  width: 222px;
+  height: 252px;
+  transform: rotate(5deg);
+  z-index: 2;
+}
+
+.round-photo {
+  position: absolute;
+  left: 24px;
+  top: 470px;
+  width: 152px;
+  height: 152px;
+  margin: 0;
+  border-radius: 50%;
+  border: 4px solid var(--blue);
+  overflow: hidden;
+  z-index: 3;
+  box-shadow: 0 12px 22px -12px rgba(30, 50, 40, 0.45);
+}
+
+.round-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------- icon sizes (design) */
+
+/* Each icon keeps the size it has on the design page, so it draws at 1:1 here. */
+.ic {
+  display: block;
+  flex: none;
+}
+
+.ic-back {
+  width: 26.9px;
+  height: 12px;
+}
+
+.ic-arrow {
+  width: 15.3px;
+  height: 8.4px;
+}
+
+.ic-getStarted {
+  width: 50px;
+  height: 17.4px;
+}
+
+.ic-chevron {
+  width: 7.4px;
+  height: 13.3px;
+}
+
+.ic-chevUp {
+  width: 15.9px;
+  height: 10.3px;
+}
+
+.ic-check {
+  width: 11.7px;
+  height: 11.6px;
+}
+
+.ic-plus {
+  width: 11.1px;
+  height: 12.4px;
+}
+
+.ic-camera {
+  width: 25px;
+  height: 20px;
+}
+
+.ic-cameraFab {
+  width: 25px;
+  height: 21.9px;
+}
+
+.ic-book {
+  width: 21.9px;
+  height: 25px;
+}
+
+.ic-mill {
+  width: 18.8px;
+  height: 25.1px;
+}
+
+.ic-bird {
+  width: 25px;
+  height: 20.1px;
+}
+
+.ic-food {
+  width: 25px;
+  height: 21.9px;
+}
+
+.ic-send {
+  width: 15.4px;
+  height: 16.2px;
+}
+
+.ic-bolt {
+  width: 16px;
+  height: 25px;
+}
+
+/* -------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

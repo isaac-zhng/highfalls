@@ -1,0 +1,8 @@
+# Not needed at runtime, so they stay off the upload.
+node_modules
+dist
+.DS_Store
+.freebuff
+.cloud-attachments
+highfalls*.pdf
+High Falls 3.MOV
