@@ -1,6 +1,11 @@
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+// MapLibre finds its worker from its own module URL, which does not survive a
+// production build. Build the worker here and give the URL to MapLibre.
+import mapWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { MAP } from './data.js';
+
+maplibregl.setWorkerUrl(mapWorkerUrl);
 
 /* Map tiles and labels come from OpenFreeMap (free, no key).
    The colors follow the green and gray style from Snazzy Maps. */
